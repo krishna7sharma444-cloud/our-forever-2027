@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10152d"><title>Our Forever — 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#10152d;--cream:#f2e6cf;--ink:#59432f}
+*{box-sizing:border-box}body{margin:0;color:#fff;background:radial-gradient(ellipse at 20% 10%,#343064,transparent 38%),radial-gradient(ellipse at 85% 80%,#34214d,transparent 34%),var(--night);font-family:"DM Sans",sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#fff .7px,transparent .7px);background-size:42px 42px}
+button{font:inherit;cursor:pointer}.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:26px 15px}
+.intro{text-align:center;max-width:520px;width:100%}.eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:.68rem;color:#c7bddf}
+h1{font:500 clamp(2.2rem,8vw,4rem) "Playfair Display",serif;margin:12px 0}.intro p{color:#ddd7eb}
+.polaroid{width:min(76vw,300px);margin:26px auto 22px;padding:12px 12px 22px;background:#f8f4ec;box-shadow:0 22px 70px #0008;transform:rotate(-3deg);color:#574536}
+.polaroid img{width:100%;height:330px;object-fit:cover;object-position:center 35%;display:block}.caption{font:600 1.55rem "Caveat",cursive;margin-top:12px}
+.cta,.navbtn{border:1px solid #ffffff55;color:white;background:#ffffff12;padding:12px 20px;border-radius:999px}.small-note{font-size:.78rem;color:#c7bddf;margin-top:14px}
+#diary{display:none;max-width:760px;width:100%;margin:auto}.diary-top{text-align:center;margin-bottom:16px}.diary-top h2{font:italic 500 2.1rem "Playfair Display",serif;margin:0 0 4px}.diary-top p{margin:0;color:#c7bddf;font-size:.8rem}
+.book{background:var(--cream);color:var(--ink);border-radius:5px 15px 15px 5px;box-shadow:0 26px 80px #0008;overflow:hidden;min-height:590px;border-left:10px solid #cbb58f}
+.paper{position:relative;min-height:590px;padding:clamp(25px,6vw,54px);isolation:isolate}.paper:before{content:"";position:absolute;inset:0;background:url("assets/your-photo.png") center 35%/cover no-repeat;opacity:.105;z-index:-2;filter:sepia(.28) saturate(.65)}
+.paper:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f2e6cfdd,#f2e6cfc9 40%,#f2e6cfdd);z-index:-1}
+.paper h3{font:600 clamp(1.8rem,6vw,2.55rem) "Caveat",cursive;color:#765638;margin:0 0 18px}.bodycopy{font:500 clamp(1.12rem,3.5vw,1.38rem)/1.68 "Caveat",cursive;white-space:pre-line;color:var(--ink)}
+.page-no{position:absolute;bottom:18px;right:28px;font:1.2rem "Caveat",cursive;color:#987d5c}.ornament{position:absolute;top:18px;right:25px;color:#b38c72}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}#pageIndicator{font-size:.8rem;color:#d5cde5}.navbtn:disabled{opacity:.35;cursor:not-allowed}
+.music{position:fixed;right:14px;bottom:14px;z-index:5;background:#211d45ef;border:1px solid #ffffff35;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.music button{background:#ffffff18;color:#fff;border:0;border-radius:50%;width:34px;height:34px}.music span{font-size:.76rem}#ytbox{display:none;position:fixed;right:14px;bottom:68px;width:min(260px,90vw);z-index:5;background:#17152c;padding:8px;border-radius:12px;border:1px solid #ffffff33}
+#ytbox iframe{width:100%;height:146px;border:0;border-radius:8px}.fade{animation:fade .45s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.paper,.book{min-height:650px}.paper{padding:30px 23px 55px}.bodycopy{font-size:1.18rem}.polaroid img{height:300px}.music{left:12px;right:auto}}
+</style></head><body>
+<section class="screen">
+<main class="intro" id="intro"><div class="eyebrow">a little world made for you</div><h1>heyyy nancuuu ❤️</h1><p>Ek baat btani thi tumhe...</p>
+<div class="polaroid"><img src="assets/her-photo.jpg" alt="my gorgeous jaan"><div class="caption">my gorgeous jaan forever ♡</div></div>
+<button class="cta" id="openDiary">ek baat btau? ♡</button><div class="small-note">OUR FOREVER · 2027</div></main>
+<main id="diary"><div class="diary-top"><h2>To my Nancu, with love ♡</h2><p>some things from my heart...</p></div>
+<div class="book"><article class="paper fade" id="paper"><div class="ornament">✦ ♡ ✦</div><h3 id="pageTitle"></h3><div class="bodycopy" id="pageText"></div><div class="page-no" id="pageNo"></div></article></div>
+<div class="controls"><button class="navbtn" id="prev" disabled>← Previous</button><span id="pageIndicator">1 / 7</span><button class="navbtn" id="next">Next page →</button></div></main></section>
+<div class="music"><button id="musicToggle" aria-label="Show music player">♫</button><span>Khat · Navjot Ahuja</span></div>
+<div id="ytbox"><iframe src="https://www.youtube-nocookie.com/embed/LUgpPmj6nR8?rel=0" title="Khat by Navjot Ahuja" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><div style="font-size:11px;color:#ddd;padding:6px 2px">Tap play in the player to listen. Browser audio needs a tap.</div></div>
+<script>
+const pages = [
+["Meri jaaaan ❤️",`Ye chhoti si website sirf tumhari ek smile ke liye hai. Kayi baar hum apni baatein nhi btate, jisse hum guzar rhe hote hain... but jaan mere saamne strong bnne ki jrurat nhi h. Tum mere liye wohi pyari si bachi ho naaa meri bchiii. I love youuu bohttt jaaan, meri jaan meri pyaari jaaan.
+
+Bas tumhe kehna tha ki jo bhi ho, bejhijhak bta diya kro. Kabhi kisi baat pe gussa ho, upset ho ya kuch bhi acha na lag rha ho toh mujhse share kr lena mujpe gussa nikal lena magar kbhi khamosh na rhna. Main sununga tumhari saari baatein, chahe woh kitni bhi chhoti ya badi kyun na ho.
+
+Aur pta hai jaan, mujhe tumhari har ek cheez kitni pyaari lgti h. Tumhara jealous hona, tumhara mujhe dara ke rkhna, bachho jaise behave krna, tumhari awaaz, tumhara gussa, tumhara hasna, tumhari aankho se idhr udr dekhna balki tumhara saans lena ... sab kuch jaaan. Tumhari ye chhoti chhoti cheeze hi toh tumse aur jyada pyaar mei daal dete hai muje
+
+Aur jaan ek baat yaad rkhna, tumhe mere saamne apni feelings chupane ki koi zarurat nhi h. Tumhara har mood mere liye important h, sirf tumhari smile hi nhi.
+
+Main bas chahta hu ki tum khush rho, apne dreams pure kro, khoob saari masti kro aur life ki chhoti chhoti cheezon ko enjoy kro. Aur jab kabhi din acha na ho na, toh yaad rkhna ki tumhari baatein sunne wala koi hai.
+
+I love youuu meri jaaaan. ❤️`],
+["Tum mere liye bohot special ho ❤️",`Jb bhi tum aaspaas hoti ho na tb ek ajeeb si khushi hoti h, ek ajeeb sa change dikhta h khud mein. Mei apni baat kru toh mei itna khush kbhi nhi rha jitna tumhare sth hota hu.
+
+Thought of urs make me happy like hell jaan. Tumhara khayal aana, tumhari baatein yaad aana, tumhare sth bitaye hue woh chhote chhote moments... pta nhi kyun but sb kuch chehre pe smile le aata h.
+
+But kbhi jb baat nhi hoti na toh rona bhi aa jata h sch mei. I miss youuu a lot jaan, even now too.
+
+Kash tumhe pta hota ki tum mere liye kitni special ho. Mei shayad lafzon mein kbhi pura explain nhi kr paunga, but ek baat pkki h, tumhare sth bitaye hue moments mere liye bohot precious hain.
+
+Tumhare aane ke baad mujhe khud ka ek aisa version mila jo pehle kabhi dekha hi nhi tha.
+
+Bas jaan, tum apna khayal rkhna aur apni smile kbhi khona mt. ❤️
+
+I love you so much meri jaaaan.`],
+["I love these little things about my Nancu ♡",`Tumhara jealous hona,
+tumhara mujhe dara ke rkhna,
+bachho jaise behave krna,
+tumhari awaaz,
+tumhara gussa,
+tumhara hasna,
+tumhari aankho se idhr-udhr dekhna...
+
+Aur woh saari chhoti chhoti baatein jo shayad tum khud bhi notice nhi krti.
+
+Pta nhi kaise btaun, but ye sab tumhe meri Nancu bnata h. ❤️`],
+["Mere kuch promises tumse, meri jaan ❤️",`Jaan, promise krta hu ki humesha tumhe khush rkhne ki puri koshish krunga. Tumhare chehre pr woh pyaari si smile bani rhe, iske liye apni taraf se har mumkin try krunga.
+
+Promise krta hu ki tumhari baaton ko samjhne ki koshish krunga, tumhari feelings ki kadar krunga aur apni galtiyon ko accept krke unhe sudharunga.
+
+Har baar perfect nhi ho paunga jaan, but har baar better banne ki koshish zarur krunga.
+
+Tumhare bure din mein tumhari baatein sununga, tumhari khushi mein tumhare sth khush hounga aur kabhi tumhe ye feel nhi hone dunga ki tumhari feelings matter nhi krti.
+
+Bas ek promise tumse nhi, khud se krta hu — tumhari smile ki wajah banne ki koshish kabhi band nhi krunga.
+
+I promise, meri jaan. ❤️`],
+["Kaash hum abhi saath hote jaan... ❤️",`Agr sch mei sth hote na toh mei apne bahei kholta aur usme tumhe samet leta. Tumhe apne paas bithata aur bs kuch der tumhe aise hi apne paas rehne deta.
+
+Aur haan, ek chhoti si kiss bhi steal kr leta tumse heheee. ❤️
+
+Shayad us waqt mujhe kuch kehne ki bhi zarurat nhi hoti, kyunki jo kuch kehna chahta hu woh ek hug mein hi keh deta.
+
+Aur phir 11:59 se 12 bajte, humara 2026 khatam hota aur 2027 shuru. Kitna special hota na jaan agar saal ka aakhri moment aur naye saal ka pehla moment hum sth bitate.
+
+I wish woh moment kabhi sach ho... ❤️`],
+["Meri 2027 wali wishes tumhare liye, jaan ❤️",`Aur haan meri jaan, humesha tumhare sthhh hu, ye yaad rkhna. Jab mei hu tumhare sth toh narazgi ki no baat, heheee.
+
+Kabhi kuch pareshan kre toh mujhse keh dena, kabhi mann udaas ho toh bta dena. Hum milkar har baat ko samajhne ki koshish krenge.
+
+Tumhare dreams pure ho, tum khoob aage badho, life mein bohot khush rho aur khud par hamesha proud feel kro. Baakio ka pta nhi but mei boht Proud hu apni jaan pe jo itna kuch humesha krti hai aur humesha apna best dete hai har jgh aur I love my jaan a lotttt.
+
+Aur jaan, kabhi khud ko akela mt samajhna. Tumhari apni ek alag pehchaan h, apne dreams hain aur tum unhe achieve krne ke liye bohot kuch deserve krti ho.
+
+Humesha khush rehna meri Nancuuu. I love youuu! ❤️`],
+["One last thing, my jaan... ❤️",`Pta h jaan, iss website ko bnate hue mei kitni baar ruka hounga, kitni baar tumhara khayal aaya hoga. Har page mei kuch na kuch tumhare liye likhne ka mann kiya.
+
+Mujhe nhi pta ye website dekhte hue tumhare chehre pr kaisi smile aayegi, but meri bas yhi wish h ki tum ise dekh kr ek baar dil se muskura do.
+
+Thank you meri life mei itni saari pyaari memories dene ke liye. Thank you meri Nancu hone ke liye heheee.
+
+2027 ke liye bs itna hi kehna h ki apna khayal rkhna, khush rehna aur apne aap ko kabhi kam mt samajhna aur hum dher saare iss sall bhi memories bnnayenee yeyye loveee you soo muchhh.
+
+Aur chahe life humein kitne bhi unexpected moments de, apni khushi aur apni pehchaan ko humesha importance dena.
+
+I love youuu meri pyaari jaan. Happy New Year 2027! ❤️
+
+~tumhara pagal sa insaan
+
+~forever yoursss kuttaaa`]
+];
+let current=0;
+function render(){let p=pages[current],paper=document.getElementById('paper');paper.classList.remove('fade');void paper.offsetWidth;paper.classList.add('fade');document.getElementById('pageTitle').textContent=p[0];document.getElementById('pageText').textContent=p[1];document.getElementById('pageNo').textContent='Page '+(current+1);document.getElementById('pageIndicator').textContent=(current+1)+' / '+pages.length;document.getElementById('prev').disabled=current===0;document.getElementById('next').textContent=current===pages.length-1?'Back to beginning ↺':'Next page →'}
+document.getElementById('openDiary').onclick=()=>{document.getElementById('intro').style.display='none';document.getElementById('diary').style.display='block';render()};
+document.getElementById('next').onclick=()=>{current=current===pages.length-1?0:current+1;render()};
+document.getElementById('prev').onclick=()=>{if(current>0){current--;render()}};
+document.getElementById('musicToggle').onclick=()=>{let b=document.getElementById('ytbox');b.style.display=b.style.display==='block'?'none':'block'};
+</script></body></html>
